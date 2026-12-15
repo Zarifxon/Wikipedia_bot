@@ -5,7 +5,15 @@ import wikipedia
 import wikitest
 from aiogram import Bot, Dispatcher, executor, types
 
-API_TOKEN = '7709399152:AAFSxU6hs1lJiY25-aJgoH_o8NRZXa-MJFM'
+import os
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:  # python-dotenv o'rnatilmagan bo'lsa, oddiy muhit o'zgaruvchilari ishlatiladi
+    pass
+
+API_TOKEN = os.environ["BOT_TOKEN"]
 wikipedia.set_lang('uz')
 # Configure logging
 logging.basicConfig(level=logging.INFO)
